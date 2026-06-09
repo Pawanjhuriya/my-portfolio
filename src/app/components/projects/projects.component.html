@@ -1,0 +1,13 @@
+<section id="projects">
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Selected <em>projects</em></h2></div>
+  <div class="proj-grid">
+    <div class="proj" appReveal appTilt *ngFor="let p of projects">
+      <div class="num">{{ p.n }}</div>
+      <span class="ptag">{{ p.tag }}</span>
+      <h3>{{ p.t }}</h3>
+      <p>{{ p.d }}</p>
+      <div class="stack"><span *ngFor="let s of p.s">{{ s }}</span></div>
+      <a class="lnk" [href]="p.u" target="_blank" rel="noopener">{{ p.lt }} <span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+:root {
+  --bg: #0c0d10;
+  --bg-2: #121419;
+  --surface: rgba(255, 255, 255, .04);
+  --surface-2: rgba(255, 255, 255, .06);
+  --ink: #f4f5f7;
+  --ink-soft: #9aa0aa;
+  --line: rgba(255, 255, 255, .1);
+  --accent: #c9a86a;
+  --accent-2: #e8d4a8;
+  --accent-glow: rgba(201, 168, 106, .35);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --display: 'Fraunces', Georgia, serif;
+  --mono: 'Spline Sans Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+// Shared section shell
+section {
+  padding: clamp(30px, 4vw, 52px) 6vw;
+  position: relative;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+}
+
+.sec-num {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.sec-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(34px, 5vw, 64px);
+  letter-spacing: -1px;
+
+  em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+// Scroll-reveal — applied by RevealDirective across all components
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s cubic-bezier(.2, .8, .2, 1), transform 1s cubic-bezier(.2, .8, .2, 1);
+
+  &.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+
+  em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+  }
+}
+
+// Global keyframes
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes flip { to { opacity: 1; transform: none; } }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: .4; }
+}
+@keyframes slide { to { left: 46px; } }
+@keyframes floaty {
+  0%, 100% { transform: rotateY(-14deg) rotateX(4deg) translateY(0); }
+  50% { transform: rotateY(-8deg) rotateX(-2deg) translateY(-16px); }
+}
+@keyframes spinSlow { to { transform: translateZ(85px) rotate(360deg); } }
+@keyframes wob {
+  0%, 100% { transform: translateZ(40px) rotate(0); }
+  25% { transform: translateZ(40px) rotate(-12deg) scale(1.12); }
+  75% { transform: translateZ(40px) rotate(12deg) scale(1.12); }
+}
+
+// Global responsive
+@media (max-width: 768px) {
+  body { font-size: 18px; }
+  section { padding: clamp(28px, 5vw, 44px) 5vw; }
+  footer { padding: 32px 5vw; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  section { padding: 28px 5vw; }
+  .sec-head { gap: 12px; margin-bottom: 34px; flex-wrap: wrap; }
+  .sec-title { letter-spacing: -.5px; }
+}

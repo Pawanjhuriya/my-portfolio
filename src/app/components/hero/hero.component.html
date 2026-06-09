@@ -1,0 +1,25 @@
+<header>
+  <div>
+    <div class="eyebrow"><span class="ln"></span> Java Full-Stack Developer · Freelancer</div>
+    <h1 class="hero-title" [innerHTML]="nameHtml"></h1>
+    <p class="hero-sub">I architect <b>robust backends</b> and craft <b>elegant interfaces</b> — turning ideas into production-ready web apps with Spring Boot, Angular 17 &amp; Bootstrap 5.</p>
+    <div class="hero-cta">
+      <a class="btn-x btn-1" (click)="scrollTo('projects')">View My Work</a>
+      <a class="btn-x btn-2" (click)="scrollTo('contact')">Hire Me</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="dot"></i> 1+ Year Professional</span>
+      <span><i class="dot"></i> 160+ LeetCode Solved</span>
+      <span><i class="dot"></i> Available for Freelance</span>
+    </div>
+  </div>
+  <div class="mt-3 mt-lg-4 photo-stage" #stage>
+    <div class="photo-card" #card>
+      <img src="assets/hero.jpg" [alt]="profile.name">
+      <div class="photo-frame"></div>
+      <div class="photo-tag">// {{ profile.name }}</div>
+      <div class="photo-badge"><b>1+</b><small>YR EXP</small></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="bar"></span> SCROLL TO EXPLORE</div>
+</header>

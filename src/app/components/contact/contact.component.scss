@@ -1,0 +1,153 @@
+.contact {
+  text-align: center;
+  padding: clamp(30px, 4vw, 52px) 6vw;
+}
+
+.avail-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 40px;
+  padding: 9px 20px;
+  margin-bottom: 30px;
+
+  .lvdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5fd38a;
+    box-shadow: 0 0 10px #5fd38a;
+    animation: pulse 1.8s infinite;
+  }
+}
+
+.big {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(40px, 8vw, 110px);
+  line-height: 1;
+  letter-spacing: -2px;
+
+  em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.cform {
+  max-width: 560px;
+  margin: 44px auto 0;
+  display: grid;
+  gap: 16px;
+  text-align: left;
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+
+  label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  input, textarea {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    transition: border-color .3s, background .3s;
+
+    &:focus { outline: none; border-color: var(--accent); background: var(--surface-2); }
+  }
+
+  textarea { resize: vertical; min-height: 120px; }
+
+  .send {
+    background: var(--accent);
+    color: #0c0d10;
+    border: none;
+    border-radius: 40px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .35s;
+
+    &:hover { box-shadow: 0 12px 40px -8px var(--accent-glow); transform: translateY(-3px); }
+  }
+}
+
+.or {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  margin-top: 40px;
+}
+
+.mail {
+  display: inline-block;
+  margin-top: 34px;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s;
+  }
+
+  &:hover::after { transform: scaleX(1); }
+}
+
+.socials {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 46px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 1px;
+  flex-wrap: wrap;
+
+  a { color: var(--ink-soft); text-decoration: none; transition: color .3s; }
+  a:hover { color: var(--accent); }
+}
+
+@media (max-width: 768px) {
+  .contact { padding: clamp(28px, 5vw, 44px) 5vw; }
+  .cform { margin-top: 34px; }
+}
+
+@media (max-width: 480px) {
+  .contact .big { font-size: clamp(38px, 11vw, 52px); }
+  .mail { font-size: 21px; }
+  .socials { gap: 20px; margin-top: 36px; }
+  .cform input, .cform textarea { font-size: 16px; }
+  .avail-pill { font-size: 11px; padding: 8px 16px; }
+}

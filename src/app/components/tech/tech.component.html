@@ -1,0 +1,15 @@
+<section id="tech">
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">The <em>tools</em> I build with</h2></div>
+  <div class="tech-grid">
+    <div class="tech" appReveal appTilt *ngFor="let x of tech">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" [innerHTML]="safe(x.icon)"></svg>
+      </div>
+      <span class="tag">{{ x.tag }}</span>
+      <h3>{{ x.t }} <em>{{ x.e }}</em></h3>
+      <p>{{ x.d }}</p>
+      <div class="bar-wrap"><div class="bar-fill" [attr.data-lvl]="x.lvl"></div></div>
+    </div>
+  </div>
+</section>

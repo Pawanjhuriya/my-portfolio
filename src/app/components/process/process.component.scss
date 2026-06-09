@@ -1,0 +1,46 @@
+.proc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px;
+}
+
+.proc {
+  position: relative;
+  padding-top: 30px;
+
+  .pn {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 58px;
+    color: var(--accent);
+    line-height: .8;
+    opacity: .4;
+    transition: opacity .4s;
+  }
+
+  &:hover .pn { opacity: 1; }
+
+  h3 { font-family: var(--display); font-size: 23px; font-weight: 500; margin: 14px 0 8px; }
+
+  p { font-size: 16px; color: var(--ink-soft); line-height: 1.6; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 54px;
+    left: 64px;
+    right: -26px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+
+  &:last-child::before { display: none; }
+}
+
+@media (max-width: 760px) { .proc::before { display: none; } }
+@media (max-width: 768px) { .proc-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; } }
+@media (max-width: 480px) {
+  .proc-grid { grid-template-columns: 1fr; gap: 26px; }
+  .proc { padding-top: 14px; }
+  .proc .pn { font-size: 48px; }
+}

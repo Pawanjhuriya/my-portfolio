@@ -1,0 +1,13 @@
+<section id="testimonials">
+  <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Kind <em>words</em></h2></div>
+  <div class="quote-grid">
+    <div class="quote" appReveal *ngFor="let q of testimonials">
+      <div class="mark">"</div>
+      <p>{{ q.text }}</p>
+      <div class="who">
+        <div class="av">{{ q.av }}</div>
+        <div><b>{{ q.who }}</b><small>{{ q.role }}</small></div>
+      </div>
+    </div>
+  </div>
+</section>

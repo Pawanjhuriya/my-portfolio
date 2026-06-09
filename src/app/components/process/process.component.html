@@ -1,0 +1,10 @@
+<section id="process">
+  <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">How I <em>work</em></h2></div>
+  <div class="proc-grid">
+    <div class="proc" appReveal *ngFor="let s of process">
+      <div class="pn">{{ s.pn }}</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </div>
+  </div>
+</section>
